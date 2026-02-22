@@ -1,0 +1,26 @@
+services:
+  ravendb:
+    image: ravendb/ravendb:latest
+    container_name: crime-ravendb
+    ports:
+      - "8080:8080"
+      - "38888:38888"
+    environment:
+      RAVEN_Setup_Mode: None
+      RAVEN_License_Eula_Accepted: "true"
+      RAVEN_Security_UnsecuredAccessAllowed: PublicNetwork
+      RAVEN_ServerUrl: http://0.0.0.0:8080
+    volumes:
+      - ravendb-data:/var/lib/ravendb/data
+    networks:
+      - crime-net
+    restart: unless-stopped
+
+volumes:
+  ravendb-data:
+    name: crime-ravendb-data
+
+networks:
+  crime-net:
+    name: crime-net
+    driver: bridge
